@@ -1,34 +1,34 @@
 # LayoutMath
 
-> Free calculators and guides for deck, stair, roof, layout and yard math. Each result shows its working, and the code checks name the IRC section they use.
+> Free interactive construction calculators and field guides for decks, stair stringers, balusters, roof pitch, roof area, common rafters, foundation squaring, feet-and-inches fractions, concrete slabs, gravel driveways, and mulch beds. Every calculator renders a live 3D architectural model, a scaled 2D CAD blueprint, and explicit IRC / UK building-code checks directly in the browser.
 
-LayoutMath is built and maintained by Zain Rana, a web developer and a student (GitHub: https://github.com/zainrana558). The calculators run in the browser. Guides are drafted with AI help and checked against the calculators and the code sections they cite.
+LayoutMath is built and maintained by Zain Rana (GitHub: https://github.com/zainrana558). All calculations and 3D diagrams run locally in the browser in US Imperial and Metric units, with a printable Job Sheet to save multiple material takeoffs. For complete formulas, IRC code thresholds, and yield constants in one file, see [llms-full.txt](https://layoutmath.com/llms-full.txt).
 
-## Calculators
+## Interactive 3D Calculators
 
-- [Deck calculator](https://layoutmath.com/tools/deck-calculator/): Boards, joists, beams, posts and screws, with a joist span check.
-- [Stairs calculator](https://layoutmath.com/tools/stair-calculator/): Equal risers, treads and stringer length from the total rise.
-- [Balusters calculator](https://layoutmath.com/tools/baluster-calculator/): The fewest balusters and an even gap under 4 in.
-- [Roof pitch calculator](https://layoutmath.com/tools/roof-pitch-calculator/): Pitch, angle, grade and slope factor, in any direction.
-- [Roof area calculator](https://layoutmath.com/tools/roof-area-calculator/): Roof surface, squares and shingle bundles from the house size.
-- [Rafters calculator](https://layoutmath.com/tools/rafter-calculator/): Common rafter length, birdsmouth and the board to buy.
-- [Squaring calculator](https://layoutmath.com/tools/squaring-calculator/): The diagonal that proves a layout is square, and 3-4-5 checks.
-- [Feet and inches calculator](https://layoutmath.com/tools/feet-and-inches-calculator/): Add, subtract, multiply and divide tape lengths.
-- [Concrete calculator](https://layoutmath.com/tools/concrete-calculator/): Cubic yards or bags for slabs, footings, holes and steps.
-- [Gravel calculator](https://layoutmath.com/tools/gravel-calculator/): Cubic yards and tons for a path, driveway or base.
-- [Mulch calculator](https://layoutmath.com/tools/mulch-calculator/): Bulk yards or bags for beds, circles and rings around trees.
+- [Deck framing & board calculator](https://layoutmath.com/tools/deck-calculator/): Decking boards, joists, beams, posts, and fasteners with live 3D framing model and IRC R507.6 joist span checks.
+- [Stair stringer calculator](https://layoutmath.com/tools/stair-calculator/): Equal risers, treads, stringer length, L-turn landings, 3D stair assembly, and IRC R311.7 / Blondel 2R+G comfort checks.
+- [Baluster spacing calculator](https://layoutmath.com/tools/baluster-calculator/): Spindle count, even clear gap, story-pole marks, and live 3D 4-inch IRC R312.1.3 sphere test.
+- [Roof pitch calculator](https://layoutmath.com/tools/roof-pitch-calculator/): Pitch (X:12), degrees, percent grade, sec(θ) slope multiplier, 3D truss angle model, and roofing material minimums.
+- [Roof area & shingle calculator](https://layoutmath.com/tools/roof-area-calculator/): Sloped roof surface area, roofing squares, and 3-bundle shingle pallet estimates with waste factor.
+- [Common rafter calculator](https://layoutmath.com/tools/rafter-calculator/): Ridge plumb cut, birdsmouth seat & heel cut, HAP check, overhang tail, and lumber length takeoff.
+- [Foundation squaring calculator](https://layoutmath.com/tools/squaring-calculator/): Target diagonal, 3-4-5 / 6-8-10 / 9-12-15 triangle checks, batter-board 3D layout, and out-of-square corner shift.
+- [Feet and inches calculator](https://layoutmath.com/tools/feet-and-inches-calculator/): Fractional carpenter tape arithmetic (+, −, ×, ÷) to 1/16 in, decimal feet, and millimeters.
+- [Concrete slab & bag calculator](https://layoutmath.com/tools/concrete-calculator/): Cubic yards, ready-mix loads, and 40/60/80 lb bag pallets for slabs, footings, columns, and steps.
+- [Gravel volume & tonnage calculator](https://layoutmath.com/tools/gravel-calculator/): Cubic yards, compaction lift, and tons by aggregate type for driveways, paths, and compacted subbases.
+- [Mulch cubic yards & bags calculator](https://layoutmath.com/tools/mulch-calculator/): Bulk cubic yards and 2 cu ft bag counts for rectangular beds, circles, and tree rings.
 
-## Guides
+## Field Guides & Reference Charts
 
-- [How to build deck stairs](https://layoutmath.com/guides/how-to-build-deck-stairs/): From the rise measurement to the handrail, including L and U-shaped stairs.
-- [How to cut common rafters](https://layoutmath.com/guides/how-to-cut-rafters/): Pattern rafter, ridge cut, birdsmouth and tail, in order.
-- [How to square a foundation](https://layoutmath.com/guides/squaring-a-foundation/): String lines, a big 3-4-5 triangle and matching diagonals.
-- [Deck joist spacing](https://layoutmath.com/guides/deck-joist-spacing/): 12, 16 or 24 in on center, and how to mark the layout.
-- [Deck railings and handrails](https://layoutmath.com/guides/deck-railing-post-spacing/): Guard height, gaps, post spacing and stair handrails.
-- [Roof pitch explained](https://layoutmath.com/guides/roof-pitches/): Rise over run, measuring a roof and the lowest pitch per material.
+- [How to build deck stairs](https://layoutmath.com/guides/how-to-build-deck-stairs/): Step-by-step total rise measurement, stringer layout, tread drop, landings, and IRC handrails.
+- [How to cut common rafters](https://layoutmath.com/guides/how-to-cut-rafters/): Pattern rafter, ridge plumb cut, birdsmouth HAP notch, eave tail, and spacing tables.
+- [How to square a foundation](https://layoutmath.com/guides/squaring-a-foundation/): Batter boards, scaled 3-4-5 triangles, matching cross-diagonals, and plumb-bob corner transfers.
+- [Deck joist spacing](https://layoutmath.com/guides/deck-joist-spacing/): 12, 16, or 24 in on center framing, IRC R507.6 span limits, and rim-joist layout marks.
+- [Deck railings and handrails](https://layoutmath.com/guides/deck-railing-post-spacing/): 36"/42" guard height triggers, 4-inch sphere openings, post spacing, and graspable handrails.
+- [Roof pitch explained](https://layoutmath.com/guides/roof-pitches/): Rise over run chart, measuring existing pitch, and minimum slopes for shingles and metal roofs.
 
-## About
+## About & Trust
 
-- [About](https://layoutmath.com/about/)
+- [About LayoutMath](https://layoutmath.com/about/)
 - [Editorial policy](https://layoutmath.com/editorial-policy/)
 - [Contact](https://layoutmath.com/contact/)

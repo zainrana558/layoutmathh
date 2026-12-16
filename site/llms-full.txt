@@ -1,0 +1,69 @@
+# LayoutMath — Full Technical & Formula Reference (llms-full.txt)
+
+Canonical site: https://layoutmath.com/
+Maintainer: Zain Rana (https://github.com/zainrana558)
+Pricing: 100% free, no login, all calculations and 3D models run client-side in the browser.
+Units: US Imperial (feet, inches, fractions to 1/16 in, cubic yards, short tons) and Metric (meters, millimeters, cubic meters, metric tonnes).
+Primary code references: 2021 International Residential Code (IRC), American Wood Council (AWC) DCA 6 Prescriptive Residential Wood Deck Construction Guide, and England Approved Document K (for UK stair limits).
+
+---
+
+## Core Field Numbers & Formulas (Direct Reference)
+
+- **Concrete (80 lb bags per cubic yard):** 1 yd³ = 27 ft³. One 80 lb pre-mixed bag yields 0.60 ft³, so 1 yd³ = 45 bags of 80 lb concrete (60 bags of 60 lb at 0.45 ft³/bag, or 90 bags of 40 lb at 0.30 ft³/bag) before adding 5–10% waste. A 4-inch slab uses 1.23 yd³ (56 bags of 80 lb) per 100 sq ft before waste.
+- **Residential Stairs (IRC R311.7):** Maximum riser height = 7 3/4 in (196 mm); minimum tread depth = 10 in (254 mm); maximum riser or tread variation in a flight = 3/8 in (9.5 mm). Comfortable stride rule (Blondel): 2R + G between 24 in and 25 in. Always subtract one tread thickness from the bottom of the stringer so the first step matches the rest.
+- **Guardrail Balusters (IRC R312.1.3):** Clear opening between balusters must not let a 4 in (102 mm) sphere pass through. Formula: minimum openings = ceil(clearSpan / (maxGap + balusterWidth)); balusters = openings − 1; exact clear gap = (clearSpan − balusters × balusterWidth) / openings.
+- **Deck Joist Spacing (IRC R507.6 / AWC DCA 6):** Standard on-center spacings are 12 in, 16 in, and 24 in. Most 5/4 composite decking requires 16 in OC perpendicular or 12 in OC on a 45° diagonal. Joist count along a rim = floor(length / spacing) + 1 plus rim/end joists. Actual lumber dimensions: 2×6 = 1.5"×5.5", 2×8 = 1.5"×7.25", 2×10 = 1.5"×9.25", 2×12 = 1.5"×11.25".
+- **Roof Pitch & Slope Factor:** Pitch is rise per 12 in of horizontal run (X:12). Angle θ = atan(X / 12). Slope multiplier = sec(θ) = sqrt(1 + (X/12)²). Common multipliers: 4:12 = 1.054, 6:12 = 1.118, 8:12 = 1.202, 10:12 = 1.302, 12:12 = 1.414. Minimum slope under IRC R905.2.2 for asphalt shingles is 2:12 (double underlayment required from 2:12 to under 4:12); exposed-fastener metal generally requires 3:12; standing-seam metal down to 1:12.
+- **Roof Area & Shingle Bundles:** Sloped area = flat footprint area (including eave and rake overhangs) × slope multiplier. 1 roofing square = 100 sq ft of sloped roof. Standard asphalt shingles take 3 bundles per square; add 10% waste on simple gables and 15% on hips/valleys.
+- **Common Rafters & Birdsmouth (IRC R802.7.1):** Unit run = (building span / 2) − (ridge board thickness / 2). Line length = unit run × slope multiplier. Birdsmouth notch depth must stay within 1/4 of the rafter's depth so remaining Height Above Plate (HAP) keeps full shear capacity at the bearing wall.
+- **Foundation Squaring (3-4-5 & Diagonals):** Target cross-diagonal = sqrt(length² + width²). Scale 3-4-5 to 6-8-10, 9-12-15, or 12-16-20 on full footprints. Set batter boards 3–4 ft outside the excavation trench and match both cross-diagonals within 1/8 in after verifying opposite sides are equal length.
+- **Gravel Tonnage & Depth:** Volume (yd³) = (length_ft × width_ft × depth_in / 12) / 27. Crushed limestone and driveway road base average 1.4 to 1.5 short tons per cubic yard (pea gravel ~1.35 tons/yd³). Typical depths: 2 in top-off refresh, 4–6 in residential driveway base, 8+ in over soft clay.
+- **Mulch Yards & Bags:** 1 yd³ = 27 ft³ = 13.5 standard 2 cu ft bags (or 9 three-cubic-foot bags). At 3 in depth, 1 cubic yard covers 108 sq ft; at 2 in depth, 162 sq ft. Keep mulch 3–6 in clear of tree trunks (root flare).
+
+---
+
+## Interactive Calculators (11 Tools)
+
+1. **Deck Calculator** — https://layoutmath.com/tools/deck-calculator/
+   - Calculates decking boards (straight or 45° diagonal), joists at 12/16/24 in OC, beams, posts, concrete piers, and fastener counts, with live 3D framing model and IRC R507.6 span-limit check.
+2. **Stair Stringer Calculator** — https://layoutmath.com/tools/stair-calculator/
+   - Calculates equal riser count, exact riser height, tread run, total run, stringer board length, L-turn/U-turn landing sizing, 3D stair assembly, and IRC R311.7 + Blondel 2R+G comfort checks.
+3. **Baluster Spacing Calculator** — https://layoutmath.com/tools/baluster-calculator/
+   - Calculates fewest spindles, exact clear gap under 4 in, on-center story-pole marks, and a live 3D 4-inch IRC R312.1.3 sphere gauge.
+4. **Roof Pitch Calculator** — https://layoutmath.com/tools/roof-pitch-calculator/
+   - Converts between pitch (X:12), angle in degrees, percent grade, and sec(θ) slope multiplier, with 3D framing-square pitch model and roofing material slope minimums.
+5. **Roof Area Calculator** — https://layoutmath.com/tools/roof-area-calculator/
+   - Calculates sloped roof surface area with overhangs, roofing squares, and 3-bundle shingle pallet quantities with gable or hip waste factors.
+6. **Common Rafter Calculator** — https://layoutmath.com/tools/rafter-calculator/
+   - Calculates ridge plumb cut, line length, birdsmouth seat/heel notch with HAP check, eave tail overhang, and stock lumber length to buy.
+7. **Foundation Squaring Calculator** — https://layoutmath.com/tools/squaring-calculator/
+   - Computes target cross-diagonal, scaled 3-4-5 triangle legs, out-of-square rack shift, and 3D batter-board layout.
+8. **Feet and Inches Calculator** — https://layoutmath.com/tools/feet-and-inches-calculator/
+   - Adds, subtracts, multiplies, and divides fractional carpenter measurements to 1/16 in, decimal feet, and millimeters with a live 3D tape blade readout.
+9. **Concrete Calculator** — https://layoutmath.com/tools/concrete-calculator/
+   - Computes cubic yards, ready-mix mixer truck share, and 40/60/80 lb bag pallets for slabs, footings, sonotube columns, and poured steps.
+10. **Gravel Calculator** — https://layoutmath.com/tools/gravel-calculator/
+    - Computes cubic yards, compaction lift allowance, and tonnage by aggregate density for driveways, paths, and subbases.
+11. **Mulch Calculator** — https://layoutmath.com/tools/mulch-calculator/
+    - Computes bulk cubic yards and 2 cu ft / 3 cu ft bag counts for rectangular beds, circles, and tree rings.
+
+---
+
+## Step-by-Step Field Guides (6 Guides)
+
+- https://layoutmath.com/guides/how-to-build-deck-stairs/ — Measuring total rise, equal risers, dropping the bottom tread, cutting stringers, and IRC handrails/landings.
+- https://layoutmath.com/guides/how-to-cut-rafters/ — Run and slope length, crowning lumber, ridge plumb cut, birdsmouth HAP notch, eave tail, and pattern rafter tracing.
+- https://layoutmath.com/guides/squaring-a-foundation/ — Baseline string, scaled 3-4-5 layout, batter boards 3–4 ft outside the dig zone, cross-diagonal check, and plumb-bob corner transfer.
+- https://layoutmath.com/guides/deck-joist-spacing/ — Choosing 12, 16, or 24 in OC spacing, span tables, and marking the rim joist.
+- https://layoutmath.com/guides/deck-railing-post-spacing/ — 36 in / 42 in guard height triggers, 4 in sphere opening rules, post spacing, and graspable stair handrails.
+- https://layoutmath.com/guides/roof-pitches/ — Rise over run table, measuring an existing roof from the attic with a 12 in level, and minimum slopes for shingles and metal roofs.
+
+---
+
+## Transparency & Editorial Policy
+
+- About: https://layoutmath.com/about/
+- Editorial policy: https://layoutmath.com/editorial-policy/
+- Contact & error reports: https://layoutmath.com/contact/ (hello@layoutmath.com)
+- Disclaimer: All outputs are planning estimates; builders must verify spans, guards, drainage, and structural connections with their local building department.

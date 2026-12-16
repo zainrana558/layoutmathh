@@ -1,10 +1,15 @@
 # robots.txt — LayoutMath
-# All search engines and AI crawlers are allowed to crawl and index the full site.
+# All search engines and AI search crawlers are allowed to crawl, render, and index the site.
 
 User-agent: *
 Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /vendor/three/
+Disallow: /404.html
+Disallow: /500.html
 
-# Explicitly allow AI/LLM crawlers (for AI search visibility — ChatGPT, Claude, Perplexity, etc.)
+# Explicitly allow AI/LLM crawlers (ChatGPT Search, Claude, Perplexity, Google AI Overviews)
 User-agent: GPTBot
 Allow: /
 
@@ -41,5 +46,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# Sitemap (submitted to Google Search Console and Bing Webmaster Tools)
+# XML Sitemap (Google Search Console & Bing Webmaster Tools)
 Sitemap: https://layoutmath.com/sitemap.xml

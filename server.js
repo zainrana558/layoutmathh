@@ -8,9 +8,11 @@ import {
   buildRedirectLocation,
   isHiddenMetaFile,
 } from './lib/redirects.js';
+import { createStaticCompressionMiddleware, getCacheControl } from './lib/http-perf.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteDir = path.join(__dirname, 'site');
+const threeDir = path.join(__dirname, 'node_modules', 'three');
 const notFoundPath = path.join(siteDir, '404.html');
 const serverErrorPath = path.join(siteDir, '500.html');
 const redirectsPath = path.join(siteDir, '_redirects');
@@ -36,13 +38,37 @@ app.use((req, res, next) => {
     return res.redirect(matched.status, buildRedirectLocation(matched.to, search));
   }
 
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   return next();
 });
+
+app.use(
+  createStaticCompressionMiddleware([
+    { prefix: '/vendor/three', dir: threeDir },
+    { prefix: '', dir: siteDir },
+  ]),
+);
+
+app.use(
+  '/vendor/three',
+  express.static(threeDir, {
+    etag: true,
+    setHeaders(res, _filePath) {
+      res.setHeader('Cache-Control', getCacheControl('/vendor/three/module.js'));
+    },
+  }),
+);
 
 app.use(
   express.static(siteDir, {
     extensions: ['html'],
     redirect: true,
+    etag: true,
+    setHeaders(res, filePath) {
+      const rel = '/' + path.relative(siteDir, filePath).replace(/\\/g, '/');
+      res.setHeader('Cache-Control', getCacheControl(rel));
+    },
   }),
 );
 
