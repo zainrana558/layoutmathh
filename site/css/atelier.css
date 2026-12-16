@@ -2027,28 +2027,120 @@ select {
 }
 
 .at-card-bp {
-  padding: 0.9rem 1rem;
-  background-color: var(--at-bg);
-  background-image:
-    linear-gradient(to right, var(--at-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--at-grid) 1px, transparent 1px);
-  background-size: 16px 16px;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  background: #101518;
+  overflow: hidden;
   border-bottom: 1px solid var(--at-line);
 }
 
-.mini-bp {
+.at-cover-img,
+.at-cover-plate {
   width: 100%;
-  height: 5.5rem;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
-.mini-bp .m-box { fill: none; stroke: var(--at-ink); stroke-width: 1.5; }
-.mini-bp .m-thin { fill: none; stroke: var(--at-line-strong); stroke-width: 1.1; }
-.mini-bp .m-dash { fill: none; stroke: var(--at-accent); stroke-width: 1.3; stroke-dasharray: 4 3; }
-.mini-bp .m-accent { fill: none; stroke: var(--at-accent); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-.mini-bp .m-fill { fill: var(--at-accent-soft); stroke: var(--at-accent); stroke-width: 1.3; }
-.mini-bp .m-dot { fill: var(--at-accent); }
-.mini-bp .m-sphere { fill: var(--at-accent-soft); stroke: var(--at-accent); stroke-width: 1.8; }
+.at-card:hover .at-cover-img,
+.at-card:hover .at-cover-plate {
+  transform: scale(1.045);
+}
+
+.at-cover-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 13, 16, 0.16) 0%,
+      rgba(9, 13, 16, 0.18) 44%,
+      rgba(9, 13, 16, 0.86) 100%
+    );
+}
+
+.at-cover-scrim::before,
+.at-cover-scrim::after {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.42);
+  opacity: 0.72;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.at-cover-scrim::before {
+  left: 0.65rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.at-cover-scrim::after {
+  right: 0.65rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.at-card:hover .at-cover-scrim::before,
+.at-card:hover .at-cover-scrim::after {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--at-accent) 75%, #ffffff);
+}
+
+.at-cover-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem 0.65rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.at-cover-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f3f6f8;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+  line-height: 1.25;
+}
+
+.at-cover-spec::before {
+  content: "";
+  width: 2px;
+  height: 0.85em;
+  background: color-mix(in srgb, var(--at-accent) 82%, #ffffff);
+  flex-shrink: 0;
+}
+
+.mini-bp {
+  width: 4.15rem;
+  height: 2.6rem;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
+}
+
+.mini-bp .m-box { fill: none; stroke: rgba(244, 247, 250, 0.82); stroke-width: 1.7; }
+.mini-bp .m-thin { fill: none; stroke: rgba(244, 247, 250, 0.36); stroke-width: 1.2; }
+.mini-bp .m-dash { fill: none; stroke: color-mix(in srgb, var(--at-accent) 78%, #ffffff); stroke-width: 1.45; stroke-dasharray: 4 3; }
+.mini-bp .m-accent { fill: none; stroke: color-mix(in srgb, var(--at-accent) 70%, #ffffff); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mini-bp .m-fill { fill: color-mix(in srgb, var(--at-accent) 26%, rgba(16, 22, 26, 0.4)); stroke: rgba(244, 247, 250, 0.78); stroke-width: 1.4; }
+.mini-bp .m-dot { fill: color-mix(in srgb, var(--at-accent) 72%, #ffffff); }
+.mini-bp .m-sphere { fill: color-mix(in srgb, var(--at-accent) 32%, transparent); stroke: color-mix(in srgb, var(--at-accent) 72%, #ffffff); stroke-width: 1.9; }
 
 .at-card-body {
   padding: 1rem 1.1rem 0.85rem;
@@ -2752,11 +2844,12 @@ thead th {
 }
 
 .at-card .mini-bp {
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
 }
 
 .at-card:hover .mini-bp {
-  transform: scale(1.04);
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 .at-card:hover .mini-bp .m-accent {

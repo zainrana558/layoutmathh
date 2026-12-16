@@ -12,7 +12,7 @@ import {
   computeGravelAnalytics,
   computeMulchAnalytics,
 } from './geometry.js';
-import { renderBlueprint, renderMiniBlueprint, renderHeroMotif } from './blueprints.js';
+import { renderBlueprint, renderMiniBlueprint, renderMiniCadGlyph, renderHeroMotif } from './blueprints.js';
 import { renderChart } from './charts.js';
 import { CAMERA_PRESETS_3D } from './layout3d.js';
 
@@ -600,6 +600,13 @@ function mountCalculatorStudio(slug) {
 function mountShowcasePages() {
   document.querySelectorAll('[data-mini-bp]').forEach((el) => {
     const slug = el.dataset.miniBp;
+    const bar = el.querySelector('.at-cover-bar');
+    if (bar) {
+      if (!bar.querySelector('.mini-bp')) {
+        bar.insertAdjacentHTML('beforeend', renderMiniCadGlyph(slug));
+      }
+      return;
+    }
     el.innerHTML = renderMiniBlueprint(slug);
   });
 
@@ -811,28 +818,43 @@ function initScrollReveal() {
     return;
   }
 
+  const revealVisible = () => {
+    const cutoff = window.innerHeight + 80;
+    nodes.forEach((el) => {
+      if (el.classList.contains('is-revealed')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < cutoff) {
+        el.classList.add('is-revealed');
+        io.unobserve(el);
+      }
+    });
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 80) {
           entry.target.classList.add('is-revealed');
           io.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
+    { threshold: 0.01, rootMargin: '120px 0px 80px 0px' },
   );
 
   nodes.forEach((el, idx) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight + 80) {
       el.classList.add('is-revealed');
     } else {
-      el.style.setProperty('--rev-d', `${(idx % 4) * 55}ms`);
+      el.style.setProperty('--rev-d', `${(idx % 3) * 45}ms`);
       el.classList.add('at-reveal');
       io.observe(el);
     }
   });
+
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealVisible, 60));
 }
 
 function boot() {
