@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { compute3DSpec } from './layout3d.js';
-import { make3DCalloutSprite } from './materials3d.js';
-import { formatDim } from './geometry.js';
+import { compute3DSpec } from './layout3d.js?v=20261216e';
+import { make3DCalloutSprite } from './materials3d.js?v=20261216e';
+import { formatDim } from './geometry.js?v=20261216e';
 
 function makeBox(w, h, d, mat, { x = 0, y = 0, z = 0, edges = false, edgeMat = null } = {}) {
   const geo = new THREE.BoxGeometry(w, h, d);

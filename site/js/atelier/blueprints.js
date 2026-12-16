@@ -1,4 +1,4 @@
-import { formatDim, formatFractionInches, clamp } from './geometry.js';
+import { formatDim, formatFractionInches, clamp } from './geometry.js?v=20261216e';
 
 /**
  * Shared architectural dimension line with 45-degree drafting ticks and witness gaps.

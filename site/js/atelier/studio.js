@@ -1,4 +1,4 @@
-import { TOOL_THEMES, resolveToolSlug } from './themes.js?v=20261216c';
+import { TOOL_THEMES, resolveToolSlug } from './themes.js?v=20261216e';
 import {
   computeDeckAnalytics,
   computeStairAnalytics,
@@ -11,15 +11,15 @@ import {
   computeConcreteAnalytics,
   computeGravelAnalytics,
   computeMulchAnalytics,
-} from './geometry.js?v=20261216c';
-import { renderBlueprint, renderMiniBlueprint, renderMiniCadGlyph, renderHeroMotif } from './blueprints.js?v=20261216c';
-import { renderChart } from './charts.js?v=20261216c';
-import { CAMERA_PRESETS_3D } from './layout3d.js?v=20261216c';
+} from './geometry.js?v=20261216e';
+import { renderBlueprint, renderMiniBlueprint, renderMiniCadGlyph, renderHeroMotif } from './blueprints.js?v=20261216e';
+import { renderChart } from './charts.js?v=20261216e';
+import { CAMERA_PRESETS_3D } from './layout3d.js?v=20261216e';
 
 let threeEnginePromise = null;
 function load3DEngine() {
   if (!threeEnginePromise) {
-    threeEnginePromise = Promise.all([import('./scene3d.js?v=20261216c'), import('./models3d.js?v=20261216c')])
+    threeEnginePromise = Promise.all([import('./scene3d.js?v=20261216e'), import('./models3d.js?v=20261216e')])
       .then(([sceneMod, modelsMod]) => ({
         Atelier3DViewport: sceneMod.Atelier3DViewport,
         isSoftwareGl: sceneMod.isSoftwareGl,
@@ -405,36 +405,45 @@ function mountCalculatorStudio(slug) {
       setDimensionMode('2d');
       return;
     }
-    if (!viewport3D) {
-      viewport3D = new engine.Atelier3DViewport(mount3D, {
-        height: 368,
-        mobileHeight: 288,
-        autoRotate: autoRotateOn,
+    try {
+      if (!viewport3D) {
+        viewport3D = new engine.Atelier3DViewport(mount3D, {
+          height: 368,
+          mobileHeight: 288,
+          autoRotate: autoRotateOn,
+        });
+      }
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const themeAccent = isDark ? theme.accentDark : theme.accent;
+      const built = engine.build3DModel(slug, analytics, viewport3D.matLib.materials, {
+        system: latestSystem,
+        isDark,
+        accent: themeAccent,
       });
-    }
-    const isDark = document.documentElement.dataset.theme === 'dark';
-    const themeAccent = isDark ? theme.accentDark : theme.accent;
-    const built = engine.build3DModel(slug, analytics, viewport3D.matLib.materials, {
-      system: latestSystem,
-      isDark,
-      accent: themeAccent,
-    });
-    viewport3D.setModel(built.group, {
-      refit: !cameraInitialized || forceRefit,
-    });
-    cameraInitialized = true;
-    viewport3D.setExplode(explodeVal);
-    viewport3D.setWireframe(wireframeOn);
-    if (answerStrip && Array.isArray(built.answerSummary)) {
-      answerStrip.innerHTML = built.answerSummary
-        .map(
-          (item) =>
-            `<div class="at-3d-ans-cell"><span class="at-3d-ans-k">${item.label}</span><strong class="at-3d-ans-v">${item.value}</strong></div>`,
-        )
-        .join('');
-    }
-    if (layersText && built.spec && Array.isArray(built.spec.layers)) {
-      layersText.textContent = `Assembly: ${built.spec.layers.join(' · ')}`;
+      viewport3D.setModel(built.group, {
+        refit: !cameraInitialized || forceRefit,
+      });
+      cameraInitialized = true;
+      viewport3D.setExplode(explodeVal);
+      viewport3D.setWireframe(wireframeOn);
+      if (answerStrip && Array.isArray(built.answerSummary)) {
+        answerStrip.innerHTML = built.answerSummary
+          .map(
+            (item) =>
+              `<div class="at-3d-ans-cell"><span class="at-3d-ans-k">${item.label}</span><strong class="at-3d-ans-v">${item.value}</strong></div>`,
+          )
+          .join('');
+      }
+      if (layersText && built.spec && Array.isArray(built.spec.layers)) {
+        layersText.textContent = `Assembly: ${built.spec.layers.join(' · ')}`;
+      }
+    } catch (err) {
+      console.warn('3D WebGL context unavailable, switching to 2D blueprint:', err);
+      if (viewport3D) {
+        try { viewport3D.dispose(); } catch {}
+        viewport3D = null;
+      }
+      setDimensionMode('2d');
     }
   }
 
@@ -727,23 +736,37 @@ function mountShowcasePages() {
         renderHeroPreview(slug);
         return;
       }
-      if (!heroViewport) {
-        heroViewport = new engine.Atelier3DViewport(wrap3D, {
-          height: 348,
-          mobileHeight: 260,
-          autoRotate: true,
+      try {
+        if (!heroViewport) {
+          heroViewport = new engine.Atelier3DViewport(wrap3D, {
+            height: 348,
+            mobileHeight: 260,
+            autoRotate: true,
+          });
+        }
+        if (heroViewport.matLib && heroViewport.matLib.syncAccent) {
+          heroViewport.matLib.syncAccent(heroAccent);
+        }
+        const built = engine.build3DModel(slug, analytics, heroViewport.matLib.materials, {
+          system: 'imperial',
+          isDark,
+          accent: heroAccent,
         });
+        heroViewport.setModel(built.group, { refit: true });
+        heroViewport.setExplode(exploded ? 0.82 : 0);
+      } catch (err) {
+        console.warn('Hero 3D WebGL context unavailable, falling back to 2D blueprint:', err);
+        if (heroViewport) {
+          try { heroViewport.dispose(); } catch {}
+          heroViewport = null;
+        }
+        heroMode = '2d';
+        stage.querySelectorAll('button[data-hero-mode]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.heroMode === '2d'));
+        });
+        renderHeroPreview(slug);
+        return;
       }
-      if (heroViewport.matLib && heroViewport.matLib.syncAccent) {
-        heroViewport.matLib.syncAccent(heroAccent);
-      }
-      const built = engine.build3DModel(slug, analytics, heroViewport.matLib.materials, {
-        system: 'imperial',
-        isDark,
-        accent: heroAccent,
-      });
-      heroViewport.setModel(built.group, { refit: true });
-      heroViewport.setExplode(exploded ? 0.82 : 0);
     } else {
       wrap3D.hidden = true;
       wrap2D.hidden = false;

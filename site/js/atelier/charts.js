@@ -1,4 +1,4 @@
-import { formatDim, clamp } from './geometry.js';
+import { formatDim, clamp } from './geometry.js?v=20261216e';
 
 /**
  * Precision SVG analytical charts & engineering graphs tailored to each of

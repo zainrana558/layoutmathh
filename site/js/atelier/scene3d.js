@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { CAMERA_PRESETS_3D } from './layout3d.js';
-import { createMaterialLibrary, createDraftingPlinthTexture } from './materials3d.js';
+import { CAMERA_PRESETS_3D } from './layout3d.js?v=20261216e';
+import { createMaterialLibrary, createDraftingPlinthTexture } from './materials3d.js?v=20261216e';
 
 /**
  * Software WebGL detection from GPU renderer string (never UA).

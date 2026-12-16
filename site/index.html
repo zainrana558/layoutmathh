@@ -33,9 +33,9 @@
   <script>(function(){var d=document.documentElement,K="bh-theme",q=matchMedia("(prefers-color-scheme: dark)");function get(){try{var s=localStorage.getItem(K);return s==="dark"||s==="light"?s:null}catch(e){return null}}function set(t){d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0c0f0e":"#f6f7f5";document.querySelectorAll(".themeb").forEach(function(b){b.setAttribute("aria-pressed",String(t==="dark"));b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode")})}set(get()||(q.matches?"dark":"light"));document.addEventListener("DOMContentLoaded",function(){set(d.dataset.theme)});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".themeb");if(!b)return;var t=d.dataset.theme==="dark"?"light":"dark";set(t);try{localStorage.setItem(K,t)}catch(x){}});q.addEventListener&&q.addEventListener("change",function(){if(!get())set(q.matches?"dark":"light")})})();</script>
   <link rel="stylesheet" href="/css/site.543cf6d296.css">
   <link rel="stylesheet" href="/css/pages.2c4e220ff2.css">
-  <link rel="stylesheet" href="/css/atelier.css">
+  <link rel="stylesheet" href="/css/atelier.css?v=20261216e">
   <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
-  <script type="module" src="/js/atelier/studio.js"></script>
+  <script type="module" src="/js/atelier/studio.js?v=20261216e"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +91,7 @@
               </button>
             </div>
           </div>
-          <div id="hero-drafting-stage" aria-live="polite"></div>
+          <div id="hero-drafting-stage" aria-live="polite"><div class="at-hero-frame"><div class="at-3d-skeleton" aria-hidden="true"><span>Loading interactive 3D studio…</span></div></div></div>
         </section>
       </div>
     </div>
@@ -105,7 +105,7 @@
         <div class="at-craft-strip">
           <a class="at-craft-tile" href="/tools/deck-calculator/">
             <div class="at-craft-media">
-              <img src="/img/craft-timber-joinery.webp?v=20261216d" alt="Custom Western Red Cedar cantilevered timber deck and floating steps at golden hour" width="1080" height="810" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="/img/craft-timber-joinery.webp?v=20261216d" alt="Custom Western Red Cedar cantilevered timber deck and floating steps at golden hour" width="1080" height="810" loading="eager" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="at-craft-scrim">
               <span class="at-craft-idx">01 · Decks, Stairs &amp; Railings</span>
@@ -115,7 +115,7 @@
           </a>
           <a class="at-craft-tile" href="/tools/roof-pitch-calculator/">
             <div class="at-craft-media">
-              <img src="/img/craft-roof-framing.webp?v=20261216d" alt="Exposed Douglas fir heavy timber gable rafters with matte-black steel gusset plates" width="1080" height="810" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="/img/craft-roof-framing.webp?v=20261216d" alt="Exposed Douglas fir heavy timber gable rafters with matte-black steel gusset plates" width="1080" height="810" loading="eager" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="at-craft-scrim">
               <span class="at-craft-idx">02 · Roofs, Pitch &amp; Rafters</span>
@@ -125,7 +125,7 @@
           </a>
           <a class="at-craft-tile" href="/tools/concrete-calculator/">
             <div class="at-craft-media">
-              <img src="/img/craft-site-masonry.webp?v=20261216d" alt="Freshly poured architectural concrete slab and stepped garden wall beside crushed basalt gravel and timber formwork" width="1080" height="810" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="/img/craft-site-masonry.webp?v=20261216d" alt="Freshly poured architectural concrete slab and stepped garden wall beside crushed basalt gravel and timber formwork" width="1080" height="810" loading="eager" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="at-craft-scrim">
               <span class="at-craft-idx">03 · Concrete, Site &amp; Earthwork</span>

@@ -31,8 +31,8 @@
   <script>(function(){var d=document.documentElement,K="bh-theme",q=matchMedia("(prefers-color-scheme: dark)");function get(){try{var s=localStorage.getItem(K);return s==="dark"||s==="light"?s:null}catch(e){return null}}function set(t){d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0c0f0e":"#f6f7f5";document.querySelectorAll(".themeb").forEach(function(b){b.setAttribute("aria-pressed",String(t==="dark"));b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode")})}set(get()||(q.matches?"dark":"light"));document.addEventListener("DOMContentLoaded",function(){set(d.dataset.theme)});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".themeb");if(!b)return;var t=d.dataset.theme==="dark"?"light":"dark";set(t);try{localStorage.setItem(K,t)}catch(x){}});q.addEventListener&&q.addEventListener("change",function(){if(!get())set(q.matches?"dark":"light")})})();</script>
   <link rel="stylesheet" href="/css/site.543cf6d296.css">
   <link rel="stylesheet" href="/css/pages.2c4e220ff2.css">
-  <link rel="stylesheet" href="/css/atelier.css">
-  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script><script type="module" src="/js/atelier/studio.js"></script>
+  <link rel="stylesheet" href="/css/atelier.css?v=20261216e">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script><script type="module" src="/js/atelier/studio.js?v=20261216e"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
