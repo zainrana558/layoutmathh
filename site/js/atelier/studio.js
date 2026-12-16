@@ -1,4 +1,4 @@
-import { TOOL_THEMES, resolveToolSlug } from './themes.js';
+import { TOOL_THEMES, resolveToolSlug } from './themes.js?v=20261216c';
 import {
   computeDeckAnalytics,
   computeStairAnalytics,
@@ -11,15 +11,15 @@ import {
   computeConcreteAnalytics,
   computeGravelAnalytics,
   computeMulchAnalytics,
-} from './geometry.js';
-import { renderBlueprint, renderMiniBlueprint, renderMiniCadGlyph, renderHeroMotif } from './blueprints.js';
-import { renderChart } from './charts.js';
-import { CAMERA_PRESETS_3D } from './layout3d.js';
+} from './geometry.js?v=20261216c';
+import { renderBlueprint, renderMiniBlueprint, renderMiniCadGlyph, renderHeroMotif } from './blueprints.js?v=20261216c';
+import { renderChart } from './charts.js?v=20261216c';
+import { CAMERA_PRESETS_3D } from './layout3d.js?v=20261216c';
 
 let threeEnginePromise = null;
 function load3DEngine() {
   if (!threeEnginePromise) {
-    threeEnginePromise = Promise.all([import('./scene3d.js'), import('./models3d.js')])
+    threeEnginePromise = Promise.all([import('./scene3d.js?v=20261216c'), import('./models3d.js?v=20261216c')])
       .then(([sceneMod, modelsMod]) => ({
         Atelier3DViewport: sceneMod.Atelier3DViewport,
         isSoftwareGl: sceneMod.isSoftwareGl,

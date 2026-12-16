@@ -1145,17 +1145,17 @@ export function renderBlueprint(slug, analytics, system, layer) {
 }
 
 const COVER_META = {
-  deck: { img: '/img/covers/deck.webp', alt: 'Western Red Cedar deck framing boards and brass carpenter square', spec: 'IRC R507.6 · 16″ OC' },
-  stair: { img: '/img/covers/stair.webp', alt: 'Notched Douglas fir stair stringers and cedar treads with brass framing square', spec: 'IRC R311.7 · 2R + G' },
-  baluster: { img: '/img/covers/baluster.webp', alt: 'Western Red Cedar guardrail with matte black steel balusters in evening light', spec: 'IRC R312.1.3 · 4″ MAX' },
-  'roof-pitch': { img: '/img/covers/roof-pitch.webp', alt: 'Machined aluminum and brass speed square set against an angled Douglas fir roof rafter', spec: 'SEC(θ) · RISE : 12' },
-  'roof-area': { img: '/img/covers/roof-area.webp', alt: 'Dark charcoal slate gable roof planes meeting at a copper ridge flashing', spec: '3 BUNDLES / 100 SQ FT' },
-  rafter: { img: '/img/covers/rafter.webp', alt: 'Douglas fir common rafters meeting a structural ridge beam', spec: 'IRC R802.7.1 · HAP CUT' },
-  squaring: { img: '/img/covers/squaring.webp', alt: 'Timber batter boards with taut mason strings crossing at 90 degrees over a brass plumb bob', spec: '3–4–5 · ±1/8″ DIAG' },
-  'feet-and-inches': { img: '/img/covers/feet-and-inches.webp', alt: 'Architectural drafting bench with precision brass scale rules and timber framing tools', spec: '1/16″ VERNIER · MM' },
-  concrete: { img: '/img/covers/concrete.webp', alt: 'Board-formed concrete slab formwork with steel rebar grid and masonry tools', spec: '0.60 FT³ / 80 LB BAG' },
-  gravel: { img: '/img/covers/gravel.webp', alt: 'Compacted angular crushed basalt quarry gravel over woven geotextile fabric and timber edging', spec: '1.45 TON / YD³ · 4″ LIFT' },
-  mulch: { img: null, alt: 'Architectural botanical soil-horizon and shredded hardwood bark mulch profile', spec: '13.5 BAGS / YD³ · 3″ LIFT' },
+  deck: { img: '/img/covers/deck.webp?v=2', alt: 'Western Red Cedar deck framing boards and brass carpenter square', spec: 'IRC R507.6 · 16″ OC' },
+  stair: { img: '/img/covers/stair.webp?v=2', alt: 'Precision-notched Douglas fir exterior stair stringers and thick Western Red Cedar treads in golden hour light', spec: 'IRC R311.7 · 2R + G' },
+  baluster: { img: '/img/covers/baluster.webp?v=2', alt: 'Western Red Cedar guardrail with matte black steel balusters in evening light', spec: 'IRC R312.1.3 · 4″ MAX' },
+  'roof-pitch': { img: '/img/covers/roof-pitch.webp?v=2', alt: 'Machined aluminum and brass speed square set against an angled Douglas fir roof rafter', spec: 'SEC(θ) · RISE : 12' },
+  'roof-area': { img: '/img/covers/roof-area.webp?v=2', alt: 'Dark charcoal slate gable roof planes meeting at a copper ridge flashing', spec: '3 BUNDLES / 100 SQ FT' },
+  rafter: { img: '/img/covers/rafter.webp?v=2', alt: 'Douglas fir common rafters meeting a structural ridge beam', spec: 'IRC R802.7.1 · HAP CUT' },
+  squaring: { img: '/img/covers/squaring.webp?v=2', alt: 'Timber batter boards with taut mason strings crossing at 90 degrees over a brass plumb bob', spec: '3–4–5 · ±1/8″ DIAG' },
+  'feet-and-inches': { img: '/img/covers/feet-and-inches.webp?v=2', alt: 'Architectural drafting bench with precision brass scale rules and timber framing tools', spec: '1/16″ VERNIER · MM' },
+  concrete: { img: '/img/covers/concrete.webp?v=2', alt: 'Board-formed concrete slab formwork with steel rebar grid and masonry tools', spec: '0.60 FT³ / 80 LB BAG' },
+  gravel: { img: '/img/covers/gravel.webp?v=2', alt: 'Compacted angular crushed basalt quarry gravel over woven geotextile fabric and timber edging', spec: '1.45 TON / YD³ · 4″ LIFT' },
+  mulch: { img: '/img/covers/mulch.webp?v=2', alt: 'Dark espresso shredded hardwood cedar bark mulch in a corten-steel architectural bed with root-flare clearance ring', spec: '13.5 BAGS / YD³ · 3″ LIFT' },
 };
 
 /**
@@ -1184,52 +1184,7 @@ export function renderMiniCadGlyph(slug) {
 export function renderMiniBlueprint(slug) {
   const meta = COVER_META[slug];
   if (!meta) return renderMiniCadGlyph(slug);
-  const media = meta.img
-    ? `<img class="at-cover-img" src="${meta.img}" alt="${meta.alt}" width="768" height="432" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
-    : `<svg class="at-cover-plate" viewBox="0 0 768 432" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${meta.alt}">
-        <defs>
-          <radialGradient id="ml-vig" cx="42%" cy="46%" r="68%"><stop offset="0%" stop-color="#1e2c22"/><stop offset="58%" stop-color="#131b16"/><stop offset="100%" stop-color="#0b100e"/></radialGradient>
-          <radialGradient id="ml-bed" cx="38%" cy="48%" r="55%"><stop offset="0%" stop-color="#5a3c25" stop-opacity="0.72"/><stop offset="65%" stop-color="#3a2618" stop-opacity="0.62"/><stop offset="100%" stop-color="#221710" stop-opacity="0.45"/></radialGradient>
-          <pattern id="ml-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9ac4a0" stroke-opacity="0.065" stroke-width="1"/></pattern>
-          <pattern id="ml-bark-hatch" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M3 7l6-2M14 5l5 3M7 16l6 2M17 15l4-3M2 21l5-1" stroke="#c89262" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round"/>
-            <circle cx="12" cy="11" r="1" fill="#8fa888" fill-opacity="0.24"/>
-          </pattern>
-        </defs>
-        <rect width="768" height="432" fill="url(#ml-vig)"/>
-        <rect width="768" height="432" fill="url(#ml-grid)"/>
-        <g fill="none" stroke="#85ab8a" stroke-opacity="0.16" stroke-width="1">
-          <path d="M-20 90 C160 55, 340 120, 520 75 C620 50, 710 68, 790 48"/>
-          <path d="M-20 155 C140 125, 360 185, 550 132 C645 106, 715 122, 790 105"/>
-          <path d="M-20 340 C190 310, 410 368, 610 318 C690 298, 740 312, 790 300"/>
-        </g>
-        <path d="M72 78 C210 42, 460 54, 620 128 C704 166, 712 292, 608 334 C462 392, 168 386, 86 306 C28 250, 12 114, 72 78 Z" fill="url(#ml-bed)" stroke="#c59469" stroke-opacity="0.55" stroke-width="1.8"/>
-        <path d="M72 78 C210 42, 460 54, 620 128 C704 166, 712 292, 608 334 C462 392, 168 386, 86 306 C28 250, 12 114, 72 78 Z" fill="url(#ml-bark-hatch)"/>
-        <path d="M90 96 C214 64, 446 74, 598 142 C672 175, 678 282, 586 318 C450 370, 182 364, 108 292 C58 242, 42 124, 90 96 Z" fill="none" stroke="#e0b58a" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 5"/>
-        <g transform="translate(278 206)">
-          <circle r="118" fill="none" stroke="#8fc99a" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="5 5"/>
-          <circle r="92" fill="none" stroke="#8fc99a" stroke-opacity="0.42" stroke-width="1.2"/>
-          <circle r="54" fill="#17231a" fill-opacity="0.82" stroke="#8fc99a" stroke-opacity="0.72" stroke-width="1.5"/>
-          <circle r="34" fill="#3a2517" stroke="#c89468" stroke-opacity="0.78" stroke-width="1.4"/>
-          <circle r="22" fill="none" stroke="#e0b58a" stroke-opacity="0.4" stroke-width="1"/>
-          <circle r="11" fill="none" stroke="#e0b58a" stroke-opacity="0.5" stroke-width="1"/>
-          <circle r="3" fill="#e0b58a"/>
-          <line x1="-132" y1="0" x2="132" y2="0" stroke="#c4e5ca" stroke-opacity="0.22" stroke-width="1"/>
-          <line x1="0" y1="-132" x2="0" y2="132" stroke="#c4e5ca" stroke-opacity="0.22" stroke-width="1"/>
-        </g>
-        <g stroke="#d9f0df" stroke-opacity="0.72" fill="none" stroke-width="1.2">
-          <line x1="332" y1="152" x2="412" y2="108"/><line x1="412" y1="108" x2="554" y2="108"/><circle cx="332" cy="152" r="2.8" fill="#82d697"/>
-          <line x1="486" y1="224" x2="564" y2="188"/><line x1="564" y1="188" x2="692" y2="188"/><circle cx="486" cy="224" r="2.8" fill="#e0a972"/>
-          <line x1="278" y1="324" x2="278" y2="366" stroke-opacity="0.45"/>
-          <line x1="586" y1="206" x2="586" y2="270" stroke-opacity="0.45"/>
-        </g>
-        <g fill="#e4f3e8" font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="1.1" opacity="0.88">
-          <text x="418" y="100">6″ ROOT-FLARE RING</text>
-          <text x="570" y="180">3″ BARK LIFT</text>
-          <text x="418" y="124" fill="#9bc7a4" font-size="10">PLAN SCALE 1:24 · BED ZONE A</text>
-        </g>
-      </svg>`;
-  return `${media}<div class="at-cover-scrim" aria-hidden="true"></div><div class="at-cover-bar" aria-hidden="true"><span class="at-cover-spec">${meta.spec}</span>${renderMiniCadGlyph(slug)}</div>`;
+  return `<img class="at-cover-img" src="${meta.img}" alt="${meta.alt}" width="1024" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="at-cover-scrim" aria-hidden="true"></div><div class="at-cover-bar" aria-hidden="true"><span class="at-cover-spec">${meta.spec}</span>${renderMiniCadGlyph(slug)}</div>`;
 }
 
 /**
