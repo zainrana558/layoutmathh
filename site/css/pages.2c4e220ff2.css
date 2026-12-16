@@ -1,0 +1,119 @@
+/* LayoutMath page layouts, added 2026-12-16. Each page type has its own layout class. */
+.pg{display:grid;gap:1.5rem;margin-top:.5rem}
+.pg h2{font-size:clamp(1.3rem,2.6vw,1.6rem)}
+.pg h3{font-size:1.08rem}
+.pg p,.pg li,.pg dd{line-height:1.6}
+.pg p{margin:0}
+.pg ul,.pg ol{margin:0;padding-left:1.25rem;display:grid;gap:.4rem}
+.pg .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r3);background:var(--sheet)}
+.pg table td,.pg table th{padding:.5rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pg table thead th{background:var(--band-sand);font-size:.85rem}
+.pg table tr.hi td{background:var(--ok-bg);font-weight:700}
+.pg .src{font-size:.88rem;color:var(--muted)}
+.pg .byl{font-size:.9rem;color:var(--muted)}
+.pg .byl a{color:var(--link)}
+.pg code,.pg .eq{font-family:var(--mono);font-size:.92em}
+.pg .eq{display:block;padding:.7rem 1rem;background:var(--band-sand);border-radius:var(--r2);overflow-x:auto;white-space:pre}
+/* 1. worked example: a numbered walk through the tool's own numbers (stairs, rafters) */
+.pg-walk{grid-template-columns:minmax(0,1fr)}
+@media(min-width:60rem){.pg-walk{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.walk{counter-reset:w;list-style:none;padding:0!important;display:grid;gap:1rem!important}
+.walk>li{counter-increment:w;position:relative;padding:1rem 1rem 1rem 3.6rem;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r3)}
+.walk>li::before{content:counter(w);position:absolute;left:1rem;top:1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--pine);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.walk>li b.k{display:block;margin-bottom:.2rem}
+.side{display:grid;gap:1rem;align-content:start}
+.box{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r3);background:var(--paper);display:grid;gap:.6rem}
+.box h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem}
+.box dt{font-weight:700}.box dd{margin:0}
+/* 2. shopping list: what the tool counts and what it leaves out (deck, roof area) */
+.pg-list .cols{display:grid;gap:1rem}
+@media(min-width:48rem){.pg-list .cols{grid-template-columns:1fr 1fr}}
+.cnt,.nocnt{padding:1rem 1.2rem;border-radius:var(--r3);border:1px solid var(--line)}
+.cnt{background:var(--ok-bg)}.nocnt{background:var(--band-sand)}
+.cnt ul,.nocnt ul{list-style:none;padding:0!important}
+.cnt li::before{content:"✓ ";font-weight:800;color:var(--pine)}
+.nocnt li::before{content:"– ";font-weight:800;color:var(--copper)}
+/* 3. lookup page: the table comes first (roof pitch, squaring) */
+.pg-ref .lead-tbl{border:2px solid var(--pine);border-radius:var(--r3)}
+.pg-ref .notes{display:grid;gap:1rem}
+@media(min-width:48rem){.pg-ref .notes{grid-template-columns:repeat(3,1fr)}}
+.pg-ref .notes>div{padding:1rem;border-top:3px solid var(--copper);background:var(--sheet);border-radius:0 0 var(--r2) var(--r2)}
+/* 4. short note: one narrow column (balusters, feet and inches) */
+.pg-short{max-width:42rem}
+.pg-short .ex{display:grid;gap:.5rem;padding:1rem 1.2rem;border-left:4px solid var(--pine);background:var(--sheet);border-radius:0 var(--r2) var(--r2) 0}
+.pg-short dl.qa{display:grid;gap:.9rem;margin:0}
+.pg-short dl.qa dt{font-weight:800}.pg-short dl.qa dd{margin:0}
+/* 5. side by side comparison (concrete) */
+.pg-cmp .pair{display:grid;gap:1rem}
+@media(min-width:48rem){.pg-cmp .pair{grid-template-columns:1fr 1fr}}
+.pg-cmp .pair>div{padding:1.1rem 1.2rem;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r3);display:grid;gap:.5rem;align-content:start}
+.pg-cmp .big{font-size:1.7rem;font-weight:800;font-family:var(--mono)}
+/* guides: step-by-step how-to */
+.howto{max-width:50rem;display:grid;gap:1.75rem}
+.howto .need{display:grid;gap:.5rem;padding:1rem 1.2rem;background:var(--band-sand);border-radius:var(--r3)}
+.howto .need ul{columns:2;column-gap:2rem;display:block}
+.howto .stp{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.25rem 1rem;align-items:start}
+.howto .stp>.n{grid-row:span 3;font-size:2rem;font-weight:800;color:var(--copper);font-family:var(--mono);line-height:1}
+.howto .stp>*:not(.n){grid-column:2}
+.howto .stp{padding-top:1.25rem;border-top:1px solid var(--line)}
+.howto figure{margin:0}.howto figure img{width:100%;height:auto;border-radius:var(--r3);border:1px solid var(--line)}
+.howto figcaption{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+.warn{padding:.8rem 1rem;border-left:4px solid var(--copper);background:var(--sheet);border-radius:0 var(--r2) var(--r2) 0}
+/* guides: reference page with a sticky summary */
+.refg{display:grid;gap:2rem}
+@media(min-width:60rem){.refg{grid-template-columns:16rem minmax(0,1fr);align-items:start}.refg>aside{position:sticky;top:1rem}}
+.refg>aside{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r3);background:var(--paper);display:grid;gap:.6rem;font-size:.95rem}
+.refg>aside b{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.refg>aside ol{margin:0;padding-left:1.1rem}
+.refg .body{display:grid;gap:1.75rem}
+.refg .body section{display:grid;gap:.8rem}
+/* hub pages */
+.hub{display:grid;gap:2rem}
+.hub .grp{display:grid;gap:.8rem}
+.hub .rows{list-style:none;padding:0!important;display:grid;gap:0!important;border-top:1px solid var(--line)}
+.hub .rows li{display:grid;gap:.15rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+@media(min-width:48rem){.hub .rows li{grid-template-columns:14rem 1fr;gap:1rem}}
+.hub .rows a{font-weight:800;color:var(--link)}
+.home-q{display:grid;gap:1rem}
+@media(min-width:48rem){.home-q{grid-template-columns:repeat(3,1fr)}}
+.home-q a{display:grid;gap:.35rem;padding:1.1rem 1.2rem;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r3);text-decoration:none;color:inherit}
+.home-q a b{color:var(--link);font-size:1.05rem}
+.home-q a span{color:var(--muted);font-size:.93rem}
+.plain-page{max-width:44rem;display:grid;gap:1.1rem}
+.plain-page h2{margin-top:.75rem}
+/* short answer line at the top of a calculator page */
+.pg .ans{padding:1rem 1.2rem;background:var(--ok-bg);border-radius:var(--r3);font-size:1.05rem;line-height:1.55}
+/* 6. flow: area, then volume, then weight (gravel) */
+.pg-flow .flow{list-style:none;padding:0!important;display:grid;gap:.9rem!important}
+@media(min-width:48rem){.pg-flow .flow{grid-template-columns:repeat(4,1fr)}}
+.pg-flow .flow>li{position:relative;display:grid;gap:.2rem;align-content:start;padding:1rem;border:1px solid var(--line);border-radius:var(--r3);background:var(--sheet)}
+@media(min-width:48rem){.pg-flow .flow>li:not(:last-child)::after{content:"→";position:absolute;right:-.85rem;top:50%;transform:translateY(-50%);font-weight:800;color:var(--copper);background:var(--paper);padding:0 .1rem}}
+.pg-flow .lbl{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--link);font-weight:700}
+.pg-flow .val{font-family:var(--mono);font-size:1.4rem;font-weight:800}
+.pg-flow .flow small{color:var(--muted);font-size:.88rem}
+.pg-flow .wts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.pg-flow .wts>div{display:grid;gap:.15rem;text-align:center;padding:.9rem .5rem;background:var(--sheet);border-bottom:4px solid var(--line);border-radius:var(--r2) var(--r2) 0 0}
+.pg-flow .wts>div.mid{border-bottom-color:var(--pine)}
+.pg-flow .wts b{font-family:var(--mono);font-size:1.25rem}
+.pg-flow .two{display:grid;gap:1rem}
+@media(min-width:48rem){.pg-flow .two{grid-template-columns:1fr 1fr}}
+.pg-flow .two>div{display:grid;gap:.5rem;align-content:start;padding:1rem 1.1rem;border-left:4px solid var(--copper);background:var(--sheet);border-radius:0 var(--r2) var(--r2) 0}
+/* 7. shapes: one tile per bed shape (mulch) */
+.pg-shapes .shapes{display:grid;gap:1rem}
+@media(min-width:48rem){.pg-shapes .shapes{grid-template-columns:repeat(3,1fr)}}
+.pg-shapes .shp{display:grid;gap:.45rem;align-content:start;padding:1.1rem;border:1px solid var(--line);border-radius:var(--r3);background:var(--sheet)}
+.pg-shapes .shp svg{width:100%;max-width:10rem;height:auto;justify-self:center}
+.pg-shapes .shp .fl{fill:var(--band-sand);stroke:var(--pine);stroke-width:2.5}
+.pg-shapes .shp .hl{fill:var(--sheet);stroke:var(--pine);stroke-width:2;stroke-dasharray:5 4}
+.pg-shapes .shp .val{font-family:var(--mono);font-weight:800;font-size:1.2rem}
+.pg-shapes .shp small{color:var(--muted)}
+.faq summary h3{font:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0;line-height:inherit;font-weight:600}
+.srcs{margin:2rem 0 1rem;padding:1rem 1.25rem;border-left:3px solid currentColor;border-left-color:rgba(27,77,62,.35);background:rgba(27,77,62,.04);border-radius:0 8px 8px 0}
+.srcs h2{font-size:1.05rem;margin:0 0 .4rem}
+.srcs p{font-size:.92rem;margin:0 0 .5rem}
+.srcs ul{margin:0;padding-left:1.1rem;font-size:.92rem}
+.srcs li{margin:.25rem 0}
+.srcs a{overflow-wrap:anywhere}
+[data-theme=dark] .srcs{background:rgba(255,255,255,.04);border-left-color:rgba(255,255,255,.3)}
+.pg-flow .wts span{white-space:normal}
