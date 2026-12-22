@@ -31,7 +31,7 @@
   <script>(function(){var d=document.documentElement,K="bh-theme",q=matchMedia("(prefers-color-scheme: dark)");function get(){try{var s=localStorage.getItem(K);return s==="dark"||s==="light"?s:null}catch(e){return null}}function set(t){d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0c0f0e":"#f6f7f5";document.querySelectorAll(".themeb").forEach(function(b){b.setAttribute("aria-pressed",String(t==="dark"));b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode")})}set(get()||(q.matches?"dark":"light"));document.addEventListener("DOMContentLoaded",function(){set(d.dataset.theme)});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".themeb");if(!b)return;var t=d.dataset.theme==="dark"?"light":"dark";set(t);try{localStorage.setItem(K,t)}catch(x){}});q.addEventListener&&q.addEventListener("change",function(){if(!get())set(q.matches?"dark":"light")})})();</script>
   <link rel="stylesheet" href="/css/site.543cf6d296.css">
   <link rel="stylesheet" href="/css/pages.2c4e220ff2.css">
-  <link rel="stylesheet" href="/css/atelier.css?v=20261216e">
+  <link rel="stylesheet" href="/css/atelier.css?v=20261222b">
   <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script><script type="module" src="/js/atelier/studio.js?v=20261216e"></script>
 </head>
 <body>
@@ -224,7 +224,13 @@
         </div>
       </div>
     </div>
-  </main>
+  <div class="band b-sand"><div class="wrap"><div class="pg pg-list">
+<h2>Choosing the right calculator</h2>
+<p>Pick by the decision you are about to make, not by the material in your hand. Counting deck boards is a deck-calculator job, but deciding whether the frame is square comes first, and deciding whether the joists may span the distance is a code-table question the same page checks. Roof work splits three ways for a reason: pitch describes the slope, roof area turns slope into squares and bundles, and the rafter calculator turns it into cut lengths. Using the area answer to cut rafters, or the pitch answer to order shingles, skips a conversion where errors hide.</p>
+<p>Units are consistent across the site. Switch once between feet-and-inches and metric and the next calculator opens the same way, because a measurement typed in the wrong unit system is the most expensive typo in estimating. Fractions are kept as fractions where a tape measure would show them, so a result like 7 3/16 in can be marked directly instead of converted from a decimal at the saw.</p>
+<p>Every tool states what it leaves out. The deck count excludes footings, hangers and flashing; the gravel order depends on the density you enter; the stair layout assumes finished floor levels. Those exclusions are listed on each page because a precise answer to a narrower question beats a vague answer to the whole project. Read the "counted for you" and "add these yourself" lists before treating any total as a shopping list.</p>
+</div></div></div>
+</main>
 
   <footer class="foot">
     <div class="wrap">
@@ -234,7 +240,7 @@
         <a href="/tools/">All tools</a>
         <a href="/guides/">Guides</a>
         <a href="/about/">About</a>
-        <a href="/editorial-policy/">Editorial policy</a>
+        <a href="/editorial-policy/">Editorial policy</a><a href="/methodology/">Methodology</a>
         <a href="/contact/">Contact</a>
         <a href="/sitemap/">Site map</a>
         <a href="#top">Back to top ↑</a>

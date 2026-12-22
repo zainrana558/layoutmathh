@@ -3337,9 +3337,7 @@ thead th {
   min-height: 348px;
 }
 
-.pg,
-#faq,
-.at-faq-band,
+/* Editorial (.pg) and FAQ content stays fully rendered so crawlers and reviewers see the same text as readers. */
 .at-craft-band {
   content-visibility: auto;
   contain-intrinsic-size: auto 520px;
@@ -3773,3 +3771,30 @@ thead th {
     display: none;
   }
 }
+
+/* Guide template variants (phase 3): each new guide gets a distinct structure
+   within the same design system. Classes: gv-* on <main>, g-* components. */
+.g-stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0;padding:0;list-style:none}
+.g-stat{border:1px solid var(--at-line-strong,var(--line));border-radius:var(--at-radius,12px);padding:.55rem .8rem;background:var(--at-panel,transparent)}
+.g-stat b{display:block;font-size:1.15rem;line-height:1.15}
+.g-stat span{font-size:.82rem;color:var(--at-muted)}
+.g-panel{border:2px solid var(--at-accent);border-radius:var(--at-radius-lg,16px);padding:1rem 1.2rem;background:var(--at-accent-soft,transparent);margin:0 0 1.4rem}
+.g-panel>h2{margin-top:0}
+.g-cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin:1rem 0}
+.g-card{border:1px solid var(--at-line-strong,var(--line));border-radius:var(--at-radius,12px);padding:.9rem 1rem;background:var(--at-panel,transparent)}
+.g-card b{display:block;font-size:1.3rem}
+.g-card span{color:var(--at-muted);font-size:.9rem}
+.g-bars{display:grid;gap:.55rem;margin:1rem 0}
+.g-bar{display:grid;grid-template-columns:9.5rem 1fr 6.5rem;gap:.6rem;align-items:center;font-size:.92rem}
+.g-bar i{display:block;height:1rem;border-radius:.3rem;background:var(--at-accent);min-width:2rem}
+.g-diagram{margin:1rem 0;border:1px solid var(--at-line-strong,var(--line));border-radius:var(--at-radius-lg,16px);padding:1rem;background:var(--at-panel,transparent)}
+.g-diagram svg{width:100%;height:auto;display:block}
+.g-diagram figcaption{font-size:.88rem;color:var(--at-muted);margin-top:.5rem}
+.gv-steps .body{counter-reset:gstep}
+.gv-steps .body>section:not(.srcs)>h2::before{counter-increment:gstep;content:counter(gstep);display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.5em;border-radius:50%;background:var(--at-accent);color:var(--at-accent-ink,#fff);font-size:.72em;vertical-align:.18em}
+.gv-chart .tbl{font-size:1.02rem}
+.gv-chart .body>section:first-child{border-top:4px solid var(--at-accent);padding-top:.6rem}
+.gv-example .g-panel{box-shadow:0 10px 28px rgb(0 0 0/.10)}
+.gv-ruler .g-diagram{padding:.6rem 1rem}
+.gv-faqopen .faq details{border-left:4px solid var(--at-accent);padding-left:.8rem}
+@media (prefers-reduced-motion: reduce){.g-bar i{transition:none}}

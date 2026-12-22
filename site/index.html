@@ -33,7 +33,7 @@
   <script>(function(){var d=document.documentElement,K="bh-theme",q=matchMedia("(prefers-color-scheme: dark)");function get(){try{var s=localStorage.getItem(K);return s==="dark"||s==="light"?s:null}catch(e){return null}}function set(t){d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0c0f0e":"#f6f7f5";document.querySelectorAll(".themeb").forEach(function(b){b.setAttribute("aria-pressed",String(t==="dark"));b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode")})}set(get()||(q.matches?"dark":"light"));document.addEventListener("DOMContentLoaded",function(){set(d.dataset.theme)});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".themeb");if(!b)return;var t=d.dataset.theme==="dark"?"light":"dark";set(t);try{localStorage.setItem(K,t)}catch(x){}});q.addEventListener&&q.addEventListener("change",function(){if(!get())set(q.matches?"dark":"light")})})();</script>
   <link rel="stylesheet" href="/css/site.543cf6d296.css">
   <link rel="stylesheet" href="/css/pages.2c4e220ff2.css">
-  <link rel="stylesheet" href="/css/atelier.css?v=20261216e">
+  <link rel="stylesheet" href="/css/atelier.css?v=20261222b">
   <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
   <script type="module" src="/js/atelier/studio.js?v=20261216e"></script>
 </head>
@@ -66,7 +66,14 @@
   </header>
 
   <main id="main">
-    <div class="band b-sand at-home-hero-band">
+    <div class="band b-paper"><div class="wrap"><div class="pg pg-list">
+<h2>How to use LayoutMath on a real job</h2>
+<p>Start with the measurement you trust least. If the rectangle might not be square, run the <a href="/tools/squaring-calculator/">squaring calculator</a> before counting boards or bags. If the slope is a guess, settle it with the <a href="/tools/roof-pitch-calculator/">roof pitch calculator</a> before pricing shingles or cutting rafters. Most ordering mistakes are not arithmetic mistakes; they are one wrong input carried faithfully through every later step.</p>
+<p>Each calculator shows its working under the tool: the formula, a worked example with the starting numbers, the code sections behind any limit it checks, and the sources those limits came from. That order is deliberate. You can change an input, watch the result move, then scroll down and audit why. If a number on the page disagrees with your supplier, your plans, or your building department, the written working tells you which assumption to challenge.</p>
+<p>The code checks are guardrails, not approvals. A joist span that passes the 2021 IRC table can still fail a local amendment, a manufacturer's spacing rule, or a permit reviewer's reading of your site. LayoutMath flags the section so you can have that conversation early, while the design is still cheap to change. Treat a green check as "worth taking to the counter," not as a stamp.</p>
+<p>Finally, save the takeoff. The Job Sheet keeps several calculator results together so the deck boards, stair stringers, balusters and concrete for one project travel as a single order instead of five screenshots. Print it, take it to the yard, and write the delivered quantities next to the estimates; that comparison is how the next estimate gets better.</p>
+</div></div></div>
+<div class="band b-sand at-home-hero-band">
       <div class="at-hero-backdrop" aria-hidden="true">
         <img src="/img/atelier-hero-craft.webp" alt="" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
       </div>
@@ -105,7 +112,7 @@
         <div class="at-craft-strip">
           <a class="at-craft-tile" href="/tools/deck-calculator/">
             <div class="at-craft-media">
-              <img src="/img/craft-timber-joinery.webp?v=20261216d" alt="Custom Western Red Cedar cantilevered timber deck and floating steps at golden hour" width="1080" height="810" loading="eager" decoding="async" referrerpolicy="no-referrer">
+              <img src="/img/craft-timber-joinery.webp?v=20261216d" alt="Custom Western Red Cedar cantilevered timber deck and floating steps at golden hour" width="1080" height="810" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="at-craft-scrim">
               <span class="at-craft-idx">01 · Decks, Stairs &amp; Railings</span>
@@ -115,7 +122,7 @@
           </a>
           <a class="at-craft-tile" href="/tools/roof-pitch-calculator/">
             <div class="at-craft-media">
-              <img src="/img/craft-roof-framing.webp?v=20261216d" alt="Exposed Douglas fir heavy timber gable rafters with matte-black steel gusset plates" width="1080" height="810" loading="eager" decoding="async" referrerpolicy="no-referrer">
+              <img src="/img/craft-roof-framing.webp?v=20261216d" alt="Exposed Douglas fir heavy timber gable rafters with matte-black steel gusset plates" width="1080" height="810" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="at-craft-scrim">
               <span class="at-craft-idx">02 · Roofs, Pitch &amp; Rafters</span>
@@ -125,7 +132,7 @@
           </a>
           <a class="at-craft-tile" href="/tools/concrete-calculator/">
             <div class="at-craft-media">
-              <img src="/img/craft-site-masonry.webp?v=20261216d" alt="Freshly poured architectural concrete slab and stepped garden wall beside crushed basalt gravel and timber formwork" width="1080" height="810" loading="eager" decoding="async" referrerpolicy="no-referrer">
+              <img src="/img/craft-site-masonry.webp?v=20261216d" alt="Freshly poured architectural concrete slab and stepped garden wall beside crushed basalt gravel and timber formwork" width="1080" height="810" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="at-craft-scrim">
               <span class="at-craft-idx">03 · Concrete, Site &amp; Earthwork</span>
@@ -306,7 +313,7 @@
       <div class="wrap">
         <div class="at-sec-head">
           <h2>Field guides</h2>
-          <p>Step-by-step layout procedures and IRC reference tables paired directly with the calculators.</p>
+          <p>Step-by-step layout procedures and IRC reference tables paired directly with the calculators. How every number is computed and checked is set out on the <a href="/methodology/">methodology and validation page</a>.</p>
         </div>
         <div class="at-guides-grid">
           <a class="at-guide-row" href="/guides/how-to-build-deck-stairs/">
@@ -455,7 +462,7 @@
         <a href="/tools/">All tools</a>
         <a href="/guides/">Guides</a>
         <a href="/about/">About</a>
-        <a href="/editorial-policy/">Editorial policy</a>
+        <a href="/editorial-policy/">Editorial policy</a><a href="/methodology/">Methodology</a>
         <a href="/contact/">Contact</a>
         <a href="/sitemap/">Site map</a>
         <a href="#top">Back to top ↑</a>

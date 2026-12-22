@@ -31,4 +31,5 @@ LayoutMath is built and maintained by Zain Rana (GitHub: https://github.com/zain
 
 - [About LayoutMath](https://layoutmath.com/about/)
 - [Editorial policy](https://layoutmath.com/editorial-policy/)
+- [Methodology and validation](https://layoutmath.com/methodology/): Formulas, rounding, waste assumptions, independently checked validation examples and primary sources for every calculator. Data: [validation-examples.csv](https://layoutmath.com/data/validation-examples.csv)
 - [Contact](https://layoutmath.com/contact/)

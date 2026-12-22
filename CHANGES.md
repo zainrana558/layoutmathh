@@ -73,3 +73,24 @@ Search the files for `LM-TODO`. Add a real photo or example where one fits, or d
 
 ## Version 3 notes
 The full version 3 change list (sources table, keyword changes, technical fixes) is in the version 3 zip next to this one.
+
+## 22 December 2026 — AdSense/indexing fixes (local, not deployed)
+- Added a second worked example plus common-mistakes section to the deck, stair, roof-pitch, roof-area, gravel and mulch calculators, and expanded the squaring calculator with a sources section. Existing editorial was already present in the HTML; the new sections add decision guidance rather than repeating methodology.
+- Removed `content-visibility: auto` from editorial (`.pg`) and FAQ blocks in atelier.css so crawlers and reviewers render the full text instead of skipping offscreen sections; bumped the atelier.css cache version to `20261222a`.
+- Reworded About/Privacy/Cookies ad claims to conditional tense until AdSense approval; no ads are currently served. ads.txt left unchanged.
+- Trimmed sitemap.xml from 29 to 23 URLs (removed privacy/terms/cookies/disclaimer/dmca and the HTML sitemap page; kept home, tools, guides, calculators, guides, about, editorial policy, contact). Updated lastmod only for pages changed in this pass.
+- Added unique editorial sections to the homepage, /tools/ and /guides/ indexes.
+- Restored the missing Three.js vendor build files (`site/vendor/three/build/three.module.js`, `three.core.js`, three@0.187.0) that the importmap and the static-hosting test expect; without them the 3D hero/calculator stages cannot load from a fresh checkout/deploy.
+
+## 22 December 2026 — methodology and technical pass (local, not deployed)
+- New `/methodology/` page: per-calculator formulas in plain language, rounding/unit policy, waste defaults and why, an independently computed validation table (calculator JS executed headlessly and matched independent arithmetic exactly for all 11 calculators), primary sources with code sections, limitations, and corrections policy. Downloadable data at `/data/validation-examples.csv`; assertions in `lib/validation.test.js`, wired into `npm test` and lint.
+- Eight new guides were written alongside this work but are deliberately NOT in this commit: each guide lands in its own later commit (unique template per guide) so Zain can publish one guide every two days. See `PUBLISHING.md` for the release order and per-release checklist.
+- Methodology linked from every footer; sitemap now 28 URLs with honest lastmod dates.
+- Technical pass: unique titles/descriptions/canonicals verified sitewide, one H1 per page, image alt/dimensions present, JSON-LD parses, no orphan content pages; 500 page given its own title/description. IndexNow key file verified in place (key file at site root matching `indexnow.txt`); no Bing verification meta exists yet — add the real code from Bing Webmaster Tools after deploy, do not invent one.
+
+## 22 December 2026 — phase 3 fixes: linking, performance, CI (local, not deployed)
+Staggered-release structure: this commit contains only fixes to existing pages, guide-template variant CSS, and CI, so it can deploy with the phase 1 + methodology commits first (Day 0 in `PUBLISHING.md`). Each of the eight new guides then lands in its own commit with its guides-index/sitemap/llms/feed entries and internal-link activation, to be published one every two days. Nothing is backdated; guide dates in the files are the writing date (22 December 2026) and must be set to the actual release date when each guide is published.
+- Internal linking: every calculator now ends its editorial with a "Keep going" block linking its cluster guides and the methodology page; guides that lacked sibling links gained them; homepage links methodology contextually. Anchor text is descriptive and varied.
+- Performance: homepage craft-tile images (below the fold) changed from eager to lazy; removed four unreferenced JPGs (3.18 MB) whose WebP versions are what pages actually load. Hero keeps its static backdrop image plus skeleton text, so no-JS/slow connections never see an empty box.
+- Accessibility/schema audit (no changes needed): calculator inputs all labelled with aria-describedby hints, results in aria-live regions, global :focus-visible outlines, prefers-reduced-motion handled in CSS and the 3D studio script, main text/muted/link contrast ratios 5.6:1–13.7:1, calculators carry WebApplication schema with free offers and no ratings.
+- CI: `.github/workflows/ci.yml` runs `npm run lint` and `npm test` on push/PR (Node 22). It does nothing until the branch is pushed.
